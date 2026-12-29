@@ -1,76 +1,116 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en" data-bs-theme="light">
   <head>
-    <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
+    <title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.name }} — {{ site.description }}</title>
 
     {% include meta.html %}
 
-    <!--[if lt IE 9]>
-      <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
-    <link rel="icon" href="images/favicon.png" type="image/png">
-    <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
+    <link rel="icon" href="{{ site.baseurl }}/images/favicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/bootstrap.min.css" />
+    <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
     <link rel="alternate" type="application/rss+xml" title="{{ site.name }} - {{ site.description }}" href="{{ site.baseurl }}/feed.xml" />
-
     <script src="{{ site.baseurl }}/bootstrap.bundle.min.js"></script>
-    <!-- Created with Jekyll Now - http://github.com/barryclark/jekyll-now -->
   </head>
 
   <body>
-    <!--div class="wrapper-masthead">
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <nav class="navbar navbar-expand-lg site-nav sticky-top" data-bs-theme="light">
       <div class="container">
-        <header class="masthead clearfix">
-          <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" /></a>
-
-          <div class="site-info">
-            <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>
-            <p class="site-description">{{ site.description }}</p>
-          </div>
-
-          <nav>
-            <a href="{{ site.baseurl }}/">Blog</a>
-            <a href="{{ site.baseurl }}/about">About</a>
-          </nav>
-        </header>
-      </div>
-    </div-->
-
-    <header>
-      <div class="container">
-        <!--img src="{{ site.baseurl }}/images/logo.png" alt=""-->
-      </div>
-    </header>
-
-    <nav class="navbar navbar-expand-lg bg-dark mb-4 sticky-top" data-bs-theme="dark">
-      <div class="container-fluid container">
-        <a class="navbar-brand" href="{{ site.baseurl }}/">KT-Maintenance</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ site.baseurl }}/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">KT<span class="brand-accent">-</span>MAINTENANCE</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
             <li class="nav-item">
-              <a class="nav-link" aria-current="page" href="{{ site.baseurl }}/services/">Services</a>
+              <a class="nav-link {% if page.url == '/services/' %}active{% endif %}" href="{{ site.baseurl }}/services/">SERVICES</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" aria-current="page" href="{{ site.baseurl }}/contacts/">Contacts</a>
+              <a class="nav-link {% if page.url == '/contacts/' %}active{% endif %}" href="{{ site.baseurl }}/contacts/">CONTACTS</a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <a class="btn btn-warning btn-hazard" href="mailto:purchasing@kt-mnt.com">REQUEST PARTS</a>
             </li>
           </ul>
-          <form class="d-flex" role="search">
-            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-            <button class="btn btn-outline-success" type="submit">Search</button>
-          </form>
         </div>
       </div>
     </nav>
 
-    <div id="main" role="main" class="container">
+    <div class="hazard-strip" aria-hidden="true"></div>
+
+    <main id="main" role="main">
       {{ content }}
-    </div>
+    </main>
 
-    <div class="mt-4"></div>
+    <footer class="site-footer">
+      <div class="hazard-strip" aria-hidden="true"></div>
+      <div class="container py-5">
+        <div class="row g-4">
+          <div class="col-12 col-lg-5">
+            <div class="footer-brand">KT<span class="brand-accent">-</span>MAINTENANCE</div>
+            <p class="footer-desc">{{ site.description }}</p>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-4">
+            <div class="footer-label">// NAVIGATION</div>
+            <ul class="footer-links list-unstyled">
+              <li><a href="{{ site.baseurl }}/">HOME</a></li>
+              <li><a href="{{ site.baseurl }}/services/">SERVICES</a></li>
+              <li><a href="{{ site.baseurl }}/contacts/">CONTACTS</a></li>
+            </ul>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="footer-label">// CONTACT</div>
+            <ul class="footer-links list-unstyled">
+              <li><a href="tel:+34669090520">+34 669 090 520</a></li>
+              <li><a href="mailto:purchasing@kt-mnt.com">purchasing@kt-mnt.com</a></li>
+              <li class="footer-muted">Madrid, Spain</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; {{ site.time | date: "%Y" }} KT-Maintenance. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
 
-    {% include analytics.html %}
+    <script>
+      // ---- scroll reveal ----
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      // ---- counters ----
+      const cio = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (!e.isIntersecting) return;
+          const el = e.target, target = parseInt(el.dataset.count, 10);
+          const suffix = el.dataset.suffix || '';
+          let cur = 0; const step = Math.max(1, Math.ceil(target / 40));
+          const t = setInterval(() => {
+            cur = Math.min(target, cur + step);
+            el.textContent = cur + suffix;
+            if (cur >= target) clearInterval(t);
+          }, 30);
+          cio.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+      // ---- navbar shadow on scroll ----
+      const nav = document.querySelector('.site-nav');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 24);
+      }, { passive: true });
+    </script>
   </body>
 </html>
