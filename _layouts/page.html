@@ -2,11 +2,16 @@
 layout: default
 ---
 
-<article class="page">
+<section class="page-hero">
+  <div class="container">
+    <div class="page-kicker">// KT-MAINTENANCE</div>
+    <h1 class="page-title">{{ page.title }}</h1>
+    <div class="hazard-strip thin" aria-hidden="true"></div>
+  </div>
+</section>
 
-  <h1>{{ page.title }}</h1>
-
+<div class="container page-body">
   <div class="entry">
     {{ content }}
   </div>
-</article>
+</div>
